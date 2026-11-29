@@ -60,7 +60,12 @@ app.get('/app', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'app.html'));
 });
 
-// 4. API لوحة الأدمن (عرض، توليد، حظر، تصفير جهاز، صيانة)
+// 4. مسار لوحة الأدمن على نفس الدومين والموقع
+app.get('/admin', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+});
+
+// 5. API لوحة الأدمن (عرض، توليد، حظر، تصفير جهاز، صيانة)
 app.post('/api/admin/data', (req, res) => {
     if (req.body.secret !== ADMIN_SECRET) return res.status(403).json({ ok: false });
     res.json({ ok: true, keys: getKeys(), maint: getMaint() });
